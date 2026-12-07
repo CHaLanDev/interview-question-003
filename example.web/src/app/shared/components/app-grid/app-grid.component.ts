@@ -23,6 +23,7 @@ export class AppGridComponent<T extends object> {
   readonly loading = input(false);
   readonly pageable = input(true);
   readonly pageSize = input(20);
+  readonly pageIndex = model(1);
   readonly sortable = input(true);
   readonly clickableRows = input(false);
   readonly emptyText = input('No records available.');

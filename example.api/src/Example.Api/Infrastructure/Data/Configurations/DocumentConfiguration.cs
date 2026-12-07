@@ -10,13 +10,14 @@ public class DocumentConfiguration : IEntityTypeConfiguration<Document>
     public void Configure(EntityTypeBuilder<Document> builder)
     {
         builder.ToTable("Documents");
-        builder.Property(d => d.Id).HasIdentityOptions(startValue: 1000);
+        builder.Property(d => d.Id).HasIdentityOptions(startValue: 11);
         builder.Property(d => d.Title).HasMaxLength(Document.TitleMaxLength).IsRequired();
         builder.Property(d => d.Reason).HasMaxLength(Document.ReasonMaxLength);
         builder.Property(d => d.Status).HasConversion<string>().HasMaxLength(20);
         builder.Property(d => d.Version).IsRowVersion();
         builder.HasIndex(d => d.Status);
 
+        builder.HasOne<Item>().WithMany().HasForeignKey(d => d.ItemId).OnDelete(DeleteBehavior.Restrict);
         builder.HasMany(d => d.Approvals).WithOne().HasForeignKey(a => a.DocumentId).OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(d => d.Approvals).UsePropertyAccessMode(PropertyAccessMode.Field);
 

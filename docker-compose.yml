@@ -32,8 +32,6 @@ services:
       - ./example.api:/src
       - api-bin:/src/src/Example.Api/bin
       - api-obj:/src/src/Example.Api/obj
-      - tests-bin:/src/tests/Example.Api.Tests/bin
-      - tests-obj:/src/tests/Example.Api.Tests/obj
       - nuget-cache:/root/.nuget/packages
     depends_on:
       db:
@@ -58,6 +56,4 @@ volumes:
   pg-data:
   api-bin:
   api-obj:
-  tests-bin:
-  tests-obj:
   nuget-cache:

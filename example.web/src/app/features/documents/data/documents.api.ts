@@ -15,6 +15,11 @@ export class DocumentsApi {
     return this.api.get<ApprovalDocument[]>('documents');
   }
 
+  create(itemId: number): Observable<ApprovalDocument> {
+    const context = new HttpContext().set(SKIP_ERROR_NOTIFICATION, true).set(SKIP_LOADING, true);
+    return this.api.post<ApprovalDocument>('documents', { itemId }, context);
+  }
+
   decide(decision: Decision, ids: readonly number[], reason: string): Observable<ApprovalDocument[]> {
     const context = new HttpContext().set(SKIP_ERROR_NOTIFICATION, true).set(SKIP_LOADING, true);
     return this.api.post<ApprovalDocument[]>(`documents/${decision}`, { ids, reason }, context);

@@ -9,14 +9,21 @@ public class Document
 
     private Document() { }
 
-    public Document(string title, DateTimeOffset createdAt)
+    public Document(Item item, DateTimeOffset createdAt)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
-        Title = title.Trim();
+        if (!item.IsActive)
+        {
+            throw new InvalidOperationException($"Item {item.Code} is inactive.");
+        }
+
+        ItemId = item.Id;
+        Title = item.Name;
         CreatedAt = createdAt;
     }
 
     public int Id { get; private set; }
+    public string DocumentNumber => $"DOC-{Id:D5}";
+    public int? ItemId { get; private set; }
     public string Title { get; private set; } = string.Empty;
 
     public string? Reason { get; private set; }

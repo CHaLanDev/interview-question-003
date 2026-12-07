@@ -23,6 +23,21 @@ public class DocumentsController : ControllerBase
         return Ok(await _documentFacade.GetList(ct));
     }
 
+    [HttpPost]
+    [ProducesResponseType<DocumentViewModel>(StatusCodes.Status201Created)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Create(CreateDocumentRequest request, CancellationToken ct)
+    {
+        var document = await _documentFacade.CreateAsync(request, ct);
+        if (document is null)
+        {
+            ModelState.AddModelError(nameof(CreateDocumentRequest.ItemId), "Item does not exist or is inactive.");
+            return ValidationProblem(ModelState);
+        }
+
+        return StatusCode(StatusCodes.Status201Created, document);
+    }
+
     [HttpPost("approve")]
     [ProducesResponseType<IReadOnlyList<DocumentViewModel>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]

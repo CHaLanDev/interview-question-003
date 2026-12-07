@@ -8,3 +8,12 @@ export const DOCUMENTS_ROUTES: Routes = [
       import('./pages/document-approval/document-approval').then((m) => m.DocumentApprovalPage),
   },
 ];
+
+export const REQUESTS_ROUTES: Routes = [
+  {
+    path: '',
+    title: 'Requests | Example',
+    loadComponent: () =>
+      import('./pages/document-request/document-request').then((m) => m.DocumentRequestPage),
+  },
+];

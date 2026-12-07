@@ -22,6 +22,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IDocumentService, DocumentService>();
 builder.Services.AddScoped<IDocumentFacade, DocumentFacade>();
+builder.Services.AddScoped<IItemService, ItemService>();
+builder.Services.AddScoped<IItemFacade, ItemFacade>();
 
 const string CorsPolicy = "frontend";
 builder.Services.AddCors(options =>

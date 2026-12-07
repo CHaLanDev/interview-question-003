@@ -6,6 +6,8 @@
   [nzFrontPagination]="pageable()"
   [nzShowPagination]="pageable()"
   [nzPageSize]="pageSize()"
+  [nzPageIndex]="pageIndex()"
+  (nzPageIndexChange)="pageIndex.set($event)"
   [nzNoResult]="emptyTpl"
   [class.app-grid-clickable]="clickableRows()">
   <thead>

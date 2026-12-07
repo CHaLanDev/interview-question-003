@@ -29,13 +29,16 @@ namespace Example.Api.Infrastructure.Data.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-                    NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("Id"), 1000L, null, null, null, null, null);
+                    NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("Id"), 11L, null, null, null, null, null);
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTimeOffset?>("DecidedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("ItemId")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Reason")
                         .HasMaxLength(500)
@@ -58,6 +61,8 @@ namespace Example.Api.Infrastructure.Data.Migrations
                         .HasColumnName("xmin");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
 
                     b.HasIndex("Status");
 
@@ -208,6 +213,131 @@ namespace Example.Api.Infrastructure.Data.Migrations
                             DocumentId = 6,
                             Reason = "งบประมาณไม่เพียงพอ"
                         });
+                });
+
+            modelBuilder.Entity("Example.Api.Models.Item", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("Id"), 11L, null, null, null, null, null);
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Items", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "OFF-001",
+                            IsActive = true,
+                            Name = "กระดาษถ่ายเอกสาร A4 80 แกรม",
+                            Unit = "รีม"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "OFF-002",
+                            IsActive = true,
+                            Name = "ปากกาลูกลื่นสีน้ำเงิน",
+                            Unit = "กล่อง"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "OFF-003",
+                            IsActive = true,
+                            Name = "แฟ้มเอกสารสันกว้าง 3 นิ้ว",
+                            Unit = "แฟ้ม"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "OFF-004",
+                            IsActive = true,
+                            Name = "หมึกพิมพ์เลเซอร์สีดำ",
+                            Unit = "ตลับ"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Code = "OFF-005",
+                            IsActive = true,
+                            Name = "กระดาษโน้ตกาว 3x3 นิ้ว",
+                            Unit = "แพ็ค"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Code = "OFF-006",
+                            IsActive = true,
+                            Name = "เครื่องเย็บกระดาษ",
+                            Unit = "เครื่อง"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Code = "OFF-007",
+                            IsActive = true,
+                            Name = "ลวดเย็บกระดาษ เบอร์ 10",
+                            Unit = "กล่อง"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Code = "OFF-008",
+                            IsActive = true,
+                            Name = "เก้าอี้สำนักงาน",
+                            Unit = "ตัว"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Code = "OFF-009",
+                            IsActive = true,
+                            Name = "โต๊ะทำงาน",
+                            Unit = "ตัว"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Code = "OFF-010",
+                            IsActive = true,
+                            Name = "จอคอมพิวเตอร์ 24 นิ้ว",
+                            Unit = "เครื่อง"
+                        });
+                });
+
+            modelBuilder.Entity("Example.Api.Models.Document", b =>
+                {
+                    b.HasOne("Example.Api.Models.Item", null)
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Example.Api.Models.DocumentApproval", b =>

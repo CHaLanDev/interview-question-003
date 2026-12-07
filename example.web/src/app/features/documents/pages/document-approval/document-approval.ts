@@ -7,19 +7,13 @@ import { LanguageService } from '@core/i18n/language.service';
 import { TslPipe, provideTranslationScope } from '@core/i18n/tsl.pipe';
 import { ApiError } from '@core/models/api-error.model';
 import { AppGridComponent } from '@shared/components/app-grid/app-grid.component';
-import { AppGridColumn } from '@shared/components/app-grid/app-grid.types';
 import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog';
 import { NotificationService } from '@shared/notification';
-import { ApprovalDocument, Decision, DocumentStatus } from '../../data/document.model';
+import { documentColumns } from '../../data/document-columns';
+import { ApprovalDocument, Decision } from '../../data/document.model';
 import { DocumentsApi } from '../../data/documents.api';
 
 const SCOPE = 'documents';
-
-const STATUS_TONE: Record<DocumentStatus, string> = {
-  Pending: 'badge-warning',
-  Approved: 'badge-success',
-  Rejected: 'badge-danger',
-};
 
 @Component({
   selector: 'app-document-approval',
@@ -45,19 +39,7 @@ export class DocumentApprovalPage implements OnInit {
 
   readonly isPending = (doc: ApprovalDocument): boolean => doc.status === 'Pending';
 
-  readonly columns: AppGridColumn<ApprovalDocument>[] = [
-    { field: 'title', title: 'รายการ', tslKey: 'Item' },
-    { field: 'reason', title: 'เหตุผล', tslKey: 'Reason', value: (d) => d.reason ?? '-' },
-    {
-      field: 'status',
-      title: 'สถานะเอกสาร',
-      tslKey: 'Status',
-      width: 180,
-      type: 'badge',
-      value: (d) => this.t(`Status.${d.status}`),
-      cellClass: (d) => STATUS_TONE[d.status],
-    },
-  ];
+  readonly columns = documentColumns((key) => this.t(key));
 
   ngOnInit(): void {
     this.load();

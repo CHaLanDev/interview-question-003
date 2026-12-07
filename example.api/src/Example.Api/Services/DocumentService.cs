@@ -7,6 +7,7 @@ namespace Example.Api.Services;
 public interface IDocumentService
 {
     Task<IReadOnlyList<Document>> GetAllAsync(CancellationToken ct);
+    Task<Document?> CreateAsync(int itemId, CancellationToken ct);
     Task<DecisionOutcome> ActionAsync(IReadOnlyCollection<int> ids, Decision decision, string reason, CancellationToken ct);
 }
 
@@ -15,8 +16,22 @@ public class DocumentService(AppDbContext db, TimeProvider clock) : IDocumentSer
     public async Task<IReadOnlyList<Document>> GetAllAsync(CancellationToken ct) =>
         await db.Documents
             .AsNoTracking()
-            .OrderBy(d => d.Id)
+            .OrderByDescending(d => d.Id)
             .ToListAsync(ct);
+
+    public async Task<Document?> CreateAsync(int itemId, CancellationToken ct)
+    {
+        var item = await db.Items.AsNoTracking().SingleOrDefaultAsync(i => i.Id == itemId && i.IsActive, ct);
+        if (item is null)
+        {
+            return null;
+        }
+
+        var document = new Document(item, clock.GetUtcNow());
+        db.Documents.Add(document);
+        await db.SaveChangesAsync(ct);
+        return document;
+    }
 
     public async Task<DecisionOutcome> ActionAsync(IReadOnlyCollection<int> ids, Decision decision, string reason, CancellationToken ct)
     {

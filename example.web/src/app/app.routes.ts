@@ -13,6 +13,14 @@ export const routes: Routes = [
         loadChildren: () => import('@features/documents/documents.routes').then((m) => m.DOCUMENTS_ROUTES),
       },
       {
+        path: 'requests',
+        loadChildren: () => import('@features/documents/documents.routes').then((m) => m.REQUESTS_ROUTES),
+      },
+      {
+        path: 'items',
+        loadChildren: () => import('@features/items/items.routes').then((m) => m.ITEMS_ROUTES),
+      },
+      {
         path: '**',
         title: 'Not found | Example',
         loadComponent: () =>

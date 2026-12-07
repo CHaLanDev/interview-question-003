@@ -18,6 +18,8 @@ function item(Id: string, Text: string, Link: string | null, IconClass: string |
 @Injectable({ providedIn: 'root' })
 export class MenuService {
   readonly items = signal<readonly MenuItem[]>([
+    item('requests', 'Document requests', '/requests', 'fa-solid fa-file-circle-plus'),
     item('documents', 'Document approval', '/documents', 'fa-solid fa-file-signature'),
+    item('items', 'Item master', '/items', 'fa-solid fa-boxes-stacked'),
   ]);
 }

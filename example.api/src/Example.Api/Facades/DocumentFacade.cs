@@ -8,6 +8,7 @@ namespace Example.Api.Facades;
 public interface IDocumentFacade
 {
     Task<IReadOnlyList<DocumentViewModel>> GetList(CancellationToken ct);
+    Task<DocumentViewModel?> CreateAsync(CreateDocumentRequest request, CancellationToken ct);
     Task<DecisionResult> ActionAsync(DecisionRequest request, Decision decision, CancellationToken ct);
 }
 
@@ -24,6 +25,12 @@ public class DocumentFacade : IDocumentFacade
     {
         var documents = await _documentService.GetAllAsync(ct);
         return documents.Select(DocumentViewModel.From).ToList();
+    }
+
+    public async Task<DocumentViewModel?> CreateAsync(CreateDocumentRequest request, CancellationToken ct)
+    {
+        var document = await _documentService.CreateAsync(request.ItemId, ct);
+        return document is null ? null : DocumentViewModel.From(document);
     }
 
     public async Task<DecisionResult> ActionAsync(DecisionRequest request, Decision decision, CancellationToken ct)

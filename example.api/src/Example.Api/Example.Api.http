@@ -3,6 +3,12 @@
 ### List documents (IT 03-1)
 GET {{api}}/api/documents
 
+### Request an item
+POST {{api}}/api/documents
+Content-Type: application/json
+
+{ "itemId": 1 }
+
 ### Approve pending documents (IT 03-2)
 POST {{api}}/api/documents/approve
 Content-Type: application/json
@@ -14,3 +20,18 @@ POST {{api}}/api/documents/reject
 Content-Type: application/json
 
 { "ids": [7], "reason": "ข้อมูลไม่ครบถ้วน" }
+
+### List items
+GET {{api}}/api/items?activeOnly=true
+
+### Add an item
+POST {{api}}/api/items
+Content-Type: application/json
+
+{ "code": "OFF-011", "name": "กรรไกร", "unit": "เล่ม", "isActive": true }
+
+### Update an item
+PUT {{api}}/api/items/1
+Content-Type: application/json
+
+{ "code": "OFF-001", "name": "กระดาษถ่ายเอกสาร A4 80 แกรม", "unit": "รีม", "isActive": false }
