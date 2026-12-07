@@ -1,0 +1,78 @@
+<section class="screen">
+  <header class="screen-bar">
+    <h1 class="screen-title">{{ 'Title' | tsl: 'ตั้งค่ารายการพัสดุ' }}</h1>
+  </header>
+
+  <div class="screen-body">
+    <div class="toolbar">
+      <button nz-button nzType="primary" (click)="openAdd()">
+        <i class="fa-solid fa-plus"></i>
+        {{ 'Add' | tsl: 'เพิ่มพัสดุ' }}
+      </button>
+    </div>
+
+    <app-grid
+      [data]="items()"
+      [columns]="columns"
+      [actions]="actions()"
+      [actionsAfter]="columns.length"
+      [loading]="loading()"
+      [pageSize]="pageSize"
+      [(pageIndex)]="pageIndex"
+      [emptyText]="'Empty' | tsl: 'ไม่มีรายการ'" />
+  </div>
+</section>
+
+<nz-modal
+  [nzVisible]="dialogOpen()"
+  [nzTitle]="editingId() === null ? ('AddTitle' | tsl: 'เพิ่มพัสดุ') : ('EditTitle' | tsl: 'แก้ไขพัสดุ')"
+  [nzFooter]="footerTpl"
+  [nzMaskClosable]="false"
+  [nzClosable]="!saving()"
+  [nzWidth]="560"
+  nzClassName="app-confirm-dialog"
+  (nzOnCancel)="close()">
+  <div *nzModalContent class="dialog-form" (keydown.enter)="submit()">
+    <label class="required" for="item-code">{{ 'Code' | tsl: 'รหัส' }}</label>
+    <input
+      id="item-code"
+      nz-input
+      cdkFocusInitial
+      autocomplete="off"
+      maxlength="20"
+      [ngModel]="form().code"
+      (ngModelChange)="patch({ code: $event })" />
+
+    <label class="required" for="item-name">{{ 'Name' | tsl: 'รายการ' }}</label>
+    <input
+      id="item-name"
+      nz-input
+      autocomplete="off"
+      maxlength="200"
+      [ngModel]="form().name"
+      (ngModelChange)="patch({ name: $event })" />
+
+    <label class="required" for="item-unit">{{ 'Unit' | tsl: 'หน่วยนับ' }}</label>
+    <input
+      id="item-unit"
+      nz-input
+      autocomplete="off"
+      maxlength="50"
+      [ngModel]="form().unit"
+      (ngModelChange)="patch({ unit: $event })" />
+
+    <label for="item-active">{{ 'Active' | tsl: 'ใช้งาน' }}</label>
+    <div (keydown.enter)="$event.stopPropagation()">
+      <nz-switch nzId="item-active" [ngModel]="form().isActive" (ngModelChange)="patch({ isActive: $event })" />
+    </div>
+  </div>
+</nz-modal>
+
+<ng-template #footerTpl>
+  <button nz-button nzType="primary" [nzLoading]="saving()" [disabled]="!canSave()" (click)="submit()">
+    {{ 'Save' | tsl: 'บันทึก' }}
+  </button>
+  <button nz-button nzType="primary" nzDanger [disabled]="saving()" (click)="close()">
+    {{ 'Cancel' | tsl: 'ยกเลิก' }}
+  </button>
+</ng-template>
