@@ -1,0 +1,54 @@
+<aside class="main-sidebar" [class.collapsed]="collapsed()">
+  <div class="sidebar-header">
+    <span class="sidebar-brand"><i class="fa-solid fa-cubes"></i> Example</span>
+  </div>
+
+  <nav class="sidebar-menu">
+    <ul class="nav flex-column">
+      <ng-container *ngTemplateOutlet="menuLevel; context: { $implicit: menuItems() }"></ng-container>
+    </ul>
+  </nav>
+</aside>
+
+<ng-template #menuLevel let-items>
+  @for (item of items; track item.Id) {
+    @if (!item.Inactive) {
+      <li class="nav-item">
+        @if (item.Html) {
+          <span class="nav-link" [innerHTML]="item.Html"></span>
+        } @else if (hasChildren(item)) {
+          <a
+            class="nav-link"
+            href="#"
+            [class.expanded]="isExpanded(item.Id)"
+            (click)="toggleMenu(item.Id); $event.preventDefault()">
+            @if (item.IconClass) {
+              <i [class]="item.IconClass"></i>
+            }
+            <span>{{ ('menu>' + item.Id) | tsl: (item.Text ?? '') }}</span>
+            <i class="fas fa-chevron-down" [class.rotate]="isExpanded(item.Id)"></i>
+          </a>
+          @if (isExpanded(item.Id)) {
+            <ul class="submenu">
+              <ng-container *ngTemplateOutlet="menuLevel; context: { $implicit: item.Children }"></ng-container>
+            </ul>
+          }
+        } @else if (isRoute(item)) {
+          <a class="nav-link" [routerLink]="item.Link" routerLinkActive="active" (click)="navigate.emit()">
+            @if (item.IconClass) {
+              <i [class]="item.IconClass"></i>
+            }
+            <span>{{ ('menu>' + item.Id) | tsl: (item.Text ?? '') }}</span>
+          </a>
+        } @else {
+          <a class="nav-link" [href]="item.Link || '#'" [attr.target]="item.NewTab ? '_blank' : null">
+            @if (item.IconClass) {
+              <i [class]="item.IconClass"></i>
+            }
+            <span>{{ ('menu>' + item.Id) | tsl: (item.Text ?? '') }}</span>
+          </a>
+        }
+      </li>
+    }
+  }
+</ng-template>

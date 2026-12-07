@@ -1,0 +1,33 @@
+stages:
+  - build
+
+api:build:
+  stage: build
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+  variables:
+    NUGET_PACKAGES: "$CI_PROJECT_DIR/.nuget"
+  cache:
+    key:
+      files: [example.api/src/Example.Api/Example.Api.csproj]
+    paths: [.nuget/]
+  script:
+    - cd example.api
+    - dotnet publish src/Example.Api --configuration Release --output publish
+  artifacts:
+    paths: [example.api/publish/]
+    expire_in: 1 week
+
+web:build:
+  stage: build
+  image: node:24-alpine
+  cache:
+    key:
+      files: [example.web/package-lock.json]
+    paths: [example.web/.npm/]
+  script:
+    - cd example.web
+    - npm ci --cache .npm --prefer-offline
+    - npx ng build
+  artifacts:
+    paths: [example.web/dist/]
+    expire_in: 1 week

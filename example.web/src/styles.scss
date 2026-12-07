@@ -1,0 +1,181 @@
+@use 'styles/variables';
+@use 'styles/layout';
+@use 'styles/inquiry';
+@use 'styles/page';
+@use 'styles/zorro';
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--app-page-background);
+  color: var(--app-text);
+  font-family: var(--app-font-family);
+  font-size: 16px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--app-font-family);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.875rem; }
+
+a {
+  color: var(--app-primary-light);
+  text-decoration: none;
+  transition: color 0.15s ease-in-out;
+}
+
+a:hover {
+  color: var(--app-primary);
+  text-decoration: underline;
+}
+
+.btn {
+  align-items: center;
+  border-radius: 9999px;
+  display: inline-flex;
+  font-weight: 500;
+  height: 40px;
+  padding: 0 20px;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-primary {
+  background-color: var(--app-primary-light);
+  border-color: var(--app-primary-light);
+}
+
+.btn-primary:hover {
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  background-color: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+  border-radius: 16px 16px 0 0;
+  padding: 20px 25px;
+  font-weight: 700;
+}
+
+.card-body {
+  padding: 20px 25px;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+}
+
+.form-control:focus {
+  border-color: var(--app-primary);
+  box-shadow: none;
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  font-weight: 500;
+  padding: 0.375rem 0.625rem;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.text-muted {
+  color: #6c757d !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.shadow-md {
+  box-shadow: var(--shadow-md) !important;
+}
+
+.shadow-lg {
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

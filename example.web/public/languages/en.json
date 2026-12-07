@@ -1,0 +1,27 @@
+{
+  "en": {
+    "menu>documents": "Document approval",
+    "documents>Title": "Document approval",
+    "documents>Approve": "Approve",
+    "documents>Reject": "Reject",
+    "documents>Cancel": "Cancel",
+    "documents>Item": "Item",
+    "documents>Reason": "Reason",
+    "documents>Status": "Document status",
+    "documents>Status.Pending": "Pending",
+    "documents>Status.Approved": "Approved",
+    "documents>Status.Rejected": "Rejected",
+    "documents>Selected": "{count} selected",
+    "documents>Empty": "No documents.",
+    "documents>ConfirmApproveTitle": "Confirm approval",
+    "documents>ConfirmRejectTitle": "Confirm rejection",
+    "documents>ReasonLabel": "Reason :",
+    "documents>ReasonPlaceholder": "Enter a reason",
+    "documents>ApprovedDone": "Approved {count} document(s).",
+    "documents>RejectedDone": "Rejected {count} document(s).",
+    "documents>Conflict": "Some of the selected documents were already decided. The list has been refreshed.",
+    "documents>SuccessTitle": "Success",
+    "documents>WarningTitle": "Warning",
+    "documents>ErrorTitle": "Error"
+  }
+}

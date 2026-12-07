@@ -1,0 +1,136 @@
+.inquiry-grid {
+  background: #f6f7f8;
+  padding: 6px 20px 10px;
+}
+
+.inquiry-tools {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 44px;
+  margin: 7.5px 0;
+  border-bottom: 2px solid #ccc;
+}
+
+.inquiry-item {
+  position: relative;
+  margin-bottom: 4px;
+  padding: 4px 0 0;
+  border-bottom: 2px solid transparent;
+}
+
+.inquiry-item:hover {
+  border-bottom-color: var(--app-primary);
+}
+
+.inquiry-item--split {
+  border-left: 1px solid #ccc;
+}
+
+.inquiry-tool {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 15px;
+  border: 0;
+  background: transparent;
+  color: #181818;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.inquiry-tool i {
+  margin-right: 6px;
+  color: var(--app-primary);
+  font-size: 18px;
+}
+
+.inquiry-tool:hover,
+.inquiry-tool:focus-visible {
+  color: var(--app-primary);
+  outline: none;
+}
+
+.inquiry-menu-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 200px;
+  padding: 4px 0;
+  border: 1px solid #d5d9df;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+.inquiry-menu-list button,
+.inquiry-menu-list a {
+  display: block;
+  width: 100%;
+  padding: 6px 20px 3px;
+  border: 0;
+  background: transparent;
+  color: #334155;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.inquiry-menu-list button:hover,
+.inquiry-menu-list a:hover,
+.inquiry-menu-list button.active {
+  background: #e1e3e9;
+  color: #181818;
+}
+
+.inquiry-search {
+  position: relative;
+  align-self: center;
+  width: 20vw;
+  min-width: 220px;
+  margin-bottom: 4px;
+  margin-left: auto;
+}
+
+.inquiry-search > i {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: #94a3b8;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.inquiry-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 46px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+  font: inherit;
+  outline: none;
+}
+
+.inquiry-search input:focus {
+  border-color: var(--app-primary);
+}
+
+.inquiry-search-clear {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #181818;
+  cursor: pointer;
+}
+
+.inquiry-search-clear:hover {
+  background: #e2e8f0;
+}

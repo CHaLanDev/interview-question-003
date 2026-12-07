@@ -1,0 +1,15 @@
+<div class="wrapper">
+  <app-header (sidebarToggle)="toggleSidebar()"></app-header>
+
+  <app-sidebar [collapsed]="sidebarCollapsed()" (navigate)="closeSidebar()"></app-sidebar>
+
+  <main class="content-wrapper">
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+
+@if (!sidebarCollapsed()) {
+  <div class="sidebar-overlay show" (click)="toggleSidebar()"></div>
+}

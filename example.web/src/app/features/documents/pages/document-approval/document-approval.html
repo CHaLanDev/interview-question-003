@@ -1,0 +1,59 @@
+<section class="screen">
+  <header class="screen-bar">
+    <h1 class="screen-title">{{ 'Title' | tsl: 'อนุมัติเอกสาร' }}</h1>
+    <span class="screen-code">IT 03-1</span>
+  </header>
+
+  <div class="screen-body">
+    <div class="toolbar">
+      <button
+        nz-button
+        nzType="primary"
+        class="btn-approve"
+        [disabled]="selectedCount() === 0"
+        (click)="open('approve')">
+        <i class="fa-solid fa-check"></i>
+        {{ 'Approve' | tsl: 'อนุมัติ' }}
+      </button>
+      <button
+        nz-button
+        nzType="primary"
+        nzDanger
+        class="btn-reject"
+        [disabled]="selectedCount() === 0"
+        (click)="open('reject')">
+        <i class="fa-solid fa-xmark"></i>
+        {{ 'Reject' | tsl: 'ไม่อนุมัติ' }}
+      </button>
+      @if (selectedCount() > 0) {
+        <span class="toolbar-info">{{ ('Selected' | tsl: '{count}').replace('{count}', '' + selectedCount()) }}</span>
+      }
+    </div>
+
+    <app-grid
+      [data]="documents()"
+      [columns]="columns"
+      [loading]="loading()"
+      [selectable]="true"
+      [rowSelectable]="isPending"
+      [(selectedKeys)]="selectedIds"
+      [pageSize]="10"
+      [emptyText]="'Empty' | tsl: 'ไม่มีรายการ'" />
+  </div>
+</section>
+
+<app-confirm-dialog
+  [visible]="decision() !== null"
+  [title]="decision() === 'reject' ? ('ConfirmRejectTitle' | tsl: 'ยืนยันการไม่อนุมัติ') : ('ConfirmApproveTitle' | tsl: 'ยืนยันการอนุมัติ')"
+  [code]="decision() === 'reject' ? 'IT 03-3' : 'IT 03-2'"
+  [confirmText]="decision() === 'reject' ? ('Reject' | tsl: 'ไม่อนุมัติ') : ('Approve' | tsl: 'อนุมัติ')"
+  [cancelText]="'Cancel' | tsl: 'ยกเลิก'"
+  [cancelDanger]="true"
+  [promptLabel]="'ReasonLabel' | tsl: 'เหตุผล :'"
+  [promptRequired]="true"
+  [promptPlaceholder]="'ReasonPlaceholder' | tsl: ''"
+  [promptMaxLength]="500"
+  [busy]="saving()"
+  [closeOnConfirm]="false"
+  (confirm)="confirm($event)"
+  (visibleChange)="!$event && close()" />

@@ -1,0 +1,33 @@
+<div class="content-title">
+  <div class="title-page">
+    <div class="icon-box">
+      <i [class]="iconClass()"></i>
+    </div>
+
+    <div class="title-text">
+      @if (breadcrumbItems().length > 0) {
+        <ul class="nav-breadcrumb">
+          @for (item of breadcrumbItems(); track $index) {
+            <li [class.current]="$last">
+              @if (item.link && !$last) {
+                <a [routerLink]="item.link">{{ item.title }}</a>
+              } @else {
+                <span>{{ item.title }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+      <div class="text-header">
+        {{ title() }}
+        @if (status()) {
+          <span class="status-label" [class]="'status-label--' + statusTone()">{{ status() }}</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="title-actions">
+    <ng-content></ng-content>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+services:
+  api:
+    image: example-api:prod
+    build:
+      target: prod
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    volumes: !reset []
+
+  web:
+    image: example-web:prod
+    build:
+      target: prod
+    ports: !override
+      - "${WEB_PORT:-4200}:80"
+    volumes: !reset []

@@ -1,0 +1,79 @@
+<header class="main-header">
+  <div class="app-topbar">
+    <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" (click)="onSidebarToggle()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <a class="app-brand" routerLink="/" aria-label="Home">
+      <i class="fa-solid fa-cubes"></i>
+      <span>Example</span>
+    </a>
+
+    <label class="app-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" placeholder="Search..." aria-label="Search">
+    </label>
+
+    <ul class="app-actions">
+      <li class="nav-item dropdown">
+        <a
+          class="nav-link dropdown-toggle"
+          href="#"
+          role="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          (click)="$event.preventDefault()">
+          <i class="fa-solid fa-language"></i><span class="language-label">{{ currentLanguage() === 'en' ? 'EN' : 'TH' }}</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li>
+            <a class="dropdown-item" href="#" (click)="switchLanguage('en'); $event.preventDefault()">English</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="#" (click)="switchLanguage('th'); $event.preventDefault()">ไทย</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <nav class="app-navigation" aria-label="Main navigation">
+    @for (item of menus(); track item.Id) {
+      @if (!item.Inactive && !item.Html) {
+        @if (hasChildren(item)) {
+          <div class="nav-item dropdown">
+            <a
+              class="dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              (click)="$event.preventDefault()">
+              {{ ('menu>' + item.Id) | tsl: (item.Text ?? '') }} <i class="fa-solid fa-chevron-down"></i>
+            </a>
+            <ul class="dropdown-menu">
+              @for (child of item.Children; track child.Id) {
+                @if (child.Html) {
+                  <li><span class="dropdown-header" [innerHTML]="child.Html"></span></li>
+                } @else if (!child.Inactive) {
+                  <li>
+                    <ng-container *ngTemplateOutlet="link; context: { $implicit: child, css: 'dropdown-item' }" />
+                  </li>
+                }
+              }
+            </ul>
+          </div>
+        } @else {
+          <ng-container *ngTemplateOutlet="link; context: { $implicit: item, css: '' }" />
+        }
+      }
+    }
+  </nav>
+</header>
+
+<ng-template #link let-item let-css="css">
+  @if (isRoute(item)) {
+    <a [class]="css" [routerLink]="item.Link" routerLinkActive="active">{{ ('menu>' + item.Id) | tsl: (item.Text ?? '') }}</a>
+  } @else {
+    <a [class]="css" [href]="item.Link || '#'" [attr.target]="item.NewTab ? '_blank' : null">{{ ('menu>' + item.Id) | tsl: (item.Text ?? '') }}</a>
+  }
+</ng-template>

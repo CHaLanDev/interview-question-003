@@ -1,0 +1,16 @@
+@api = http://localhost:5080
+
+### List documents (IT 03-1)
+GET {{api}}/api/documents
+
+### Approve pending documents (IT 03-2)
+POST {{api}}/api/documents/approve
+Content-Type: application/json
+
+{ "ids": [1, 4], "reason": "เอกสารครบถ้วน" }
+
+### Reject pending documents (IT 03-3)
+POST {{api}}/api/documents/reject
+Content-Type: application/json
+
+{ "ids": [7], "reason": "ข้อมูลไม่ครบถ้วน" }

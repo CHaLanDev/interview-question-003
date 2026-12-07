@@ -1,0 +1,146 @@
+.list-content {
+  padding: 32px 28px 40px;
+}
+
+.list-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 24px 24px;
+}
+
+.document-loading {
+  padding: 60px;
+  text-align: center;
+  color: #6c757d;
+}
+
+.document-content {
+  padding: 40px 28px;
+}
+
+.form-grid {
+  --bs-gutter-x: 30px;
+}
+
+.form-grid > .col-md-6 {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-bottom: 10px;
+}
+
+.form-grid > .col-md-6 > .control-label {
+  margin-right: 15px;
+}
+
+.readonly-value {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  color: #212529;
+}
+
+.line-editor {
+  padding: 4px 8px;
+}
+
+.editor-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 30px;
+}
+
+.editor-field {
+  display: grid;
+  grid-template-columns: 33.333% 66.667%;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.editor-field--wide {
+  grid-column: 1 / -1;
+  grid-template-columns: calc((100% - 30px) / 6) 1fr;
+}
+
+.editor-field .control-label {
+  margin-right: 15px;
+}
+
+.editor-section {
+  margin: 10px 0 30px;
+}
+
+.editor-section-title {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+}
+
+.editor-footer .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.editor-footer .btn i {
+  font-size: 14px;
+}
+
+.editor-footer .btn-default {
+  border-color: #ccc;
+  background: #f8fafc;
+  color: #333;
+}
+
+.editor-footer .btn-default:hover {
+  background: #eef0f2;
+}
+
+.editor-footer .btn-primary-legacy {
+  border-color: var(--app-primary);
+  background: var(--app-primary);
+  color: #fff;
+}
+
+.editor-footer .btn.disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+@media (min-width: 576px) {
+  .form-grid > .col-md-6 {
+    grid-template-columns: 33.333% 66.667%;
+  }
+}
+
+@media (max-width: 768px) {
+  .list-content {
+    padding: 16px;
+  }
+
+  .list-card {
+    border-radius: 0;
+    overflow-x: auto;
+    padding: 12px;
+  }
+
+  .editor-row,
+  .editor-field,
+  .editor-field--wide {
+    grid-template-columns: 1fr;
+  }
+}

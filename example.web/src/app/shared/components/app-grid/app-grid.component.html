@@ -1,0 +1,114 @@
+<nz-table
+  #table
+  nzSize="middle"
+  [nzData]="$any(data())"
+  [nzLoading]="loading()"
+  [nzFrontPagination]="pageable()"
+  [nzShowPagination]="pageable()"
+  [nzPageSize]="pageSize()"
+  [nzNoResult]="emptyTpl"
+  [class.app-grid-clickable]="clickableRows()">
+  <thead>
+    <tr>
+      @if (selectable()) {
+        <th
+          class="app-grid-check-cell"
+          nzWidth="56px"
+          [nzChecked]="allChecked()"
+          [nzIndeterminate]="indeterminate()"
+          [nzDisabled]="!hasSelectableRows()"
+          (nzCheckedChange)="toggleAll($event)"></th>
+      }
+      @for (column of visibleColumns(); track column.field; let i = $index) {
+        <th
+          [nzWidth]="column.width ? column.width + 'px' : null"
+          [class.app-grid-number]="column.type === 'number'"
+          [nzSortFn]="sortFns().get(column.field) ?? null">
+          {{ (column.tslKey ?? column.field) | tsl: column.title }}
+        </th>
+        @if ((actions()?.length ?? 0) > 0 && i === actionsAfter() - 1) {
+          <th nzWidth="44px" class="app-grid-more-cell"></th>
+        }
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of table.data; track keyOf(row)) {
+      <tr
+        [class.app-grid-row-selected]="selectable() && isSelected(row)"
+        [class.app-grid-row-locked]="selectable() && !canSelect(row)"
+        (click)="rowClick.emit(row)">
+        @if (selectable()) {
+          <td
+            class="app-grid-check-cell"
+            [nzChecked]="isSelected(row)"
+            [nzDisabled]="!canSelect(row)"
+            (nzCheckedChange)="toggleRow(row, $event)"
+            (click)="$event.stopPropagation()"></td>
+        }
+        @for (column of visibleColumns(); track column.field; let i = $index) {
+          <td [class.app-grid-number]="column.type === 'number'">
+            @switch (column.type) {
+              @case ('date') {
+                {{ getDateValue(row, column) | date: dateFormat(column) }}
+              }
+              @case ('datetime') {
+                {{ getDateValue(row, column) | date: dateFormat(column) }}
+              }
+              @case ('number') {
+                {{ getNumberValue(row, column) | number: numberFormat(column) }}
+              }
+              @case ('boolean') {
+                @if (getCellValue(row, column)) {
+                  <i class="fa-solid fa-check"></i>
+                }
+              }
+              @case ('badge') {
+                <span class="app-grid-badge" [class]="getCellClass(column, row)">
+                  {{ getCellValue(row, column) }}
+                </span>
+              }
+              @default {
+                {{ getCellValue(row, column) }}
+              }
+            }
+          </td>
+          @if ((actions()?.length ?? 0) > 0 && i === actionsAfter() - 1) {
+            <td class="app-grid-more-cell" (click)="$event.stopPropagation()">
+              @if (hasVisibleActions(row)) {
+                <button
+                  type="button"
+                  class="app-grid-more"
+                  title="Actions"
+                  aria-label="Actions"
+                  nz-dropdown
+                  nzTrigger="click"
+                  [nzDropdownMenu]="menu">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    @for (item of actions(); track item.id) {
+                      @if (isActionVisible(item, row)) {
+                        <li nz-menu-item [nzDisabled]="isActionDisabled(item, row)" (click)="onAction(item, row)">
+                          @if (item.iconClass) {
+                            <i [class]="item.iconClass"></i>
+                          }
+                          {{ item.title }}
+                        </li>
+                      }
+                    }
+                  </ul>
+                </nz-dropdown-menu>
+              }
+            </td>
+          }
+        }
+      </tr>
+    }
+  </tbody>
+</nz-table>
+
+<ng-template #emptyTpl>
+  <div class="app-grid-empty">{{ emptyText() }}</div>
+</ng-template>

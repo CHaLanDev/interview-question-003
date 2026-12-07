@@ -1,0 +1,27 @@
+{
+  "th": {
+    "menu>documents": "อนุมัติเอกสาร",
+    "documents>Title": "อนุมัติเอกสาร",
+    "documents>Approve": "อนุมัติ",
+    "documents>Reject": "ไม่อนุมัติ",
+    "documents>Cancel": "ยกเลิก",
+    "documents>Item": "รายการ",
+    "documents>Reason": "เหตุผล",
+    "documents>Status": "สถานะเอกสาร",
+    "documents>Status.Pending": "รออนุมัติ",
+    "documents>Status.Approved": "อนุมัติ",
+    "documents>Status.Rejected": "ไม่อนุมัติ",
+    "documents>Selected": "เลือก {count} รายการ",
+    "documents>Empty": "ไม่มีรายการ",
+    "documents>ConfirmApproveTitle": "ยืนยันการอนุมัติ",
+    "documents>ConfirmRejectTitle": "ยืนยันการไม่อนุมัติ",
+    "documents>ReasonLabel": "เหตุผล :",
+    "documents>ReasonPlaceholder": "ระบุเหตุผล",
+    "documents>ApprovedDone": "อนุมัติเอกสาร {count} รายการเรียบร้อยแล้ว",
+    "documents>RejectedDone": "ไม่อนุมัติเอกสาร {count} รายการเรียบร้อยแล้ว",
+    "documents>Conflict": "มีเอกสารบางรายการถูกดำเนินการไปแล้ว ระบบได้โหลดข้อมูลล่าสุดให้แล้ว",
+    "documents>SuccessTitle": "สำเร็จ",
+    "documents>WarningTitle": "แจ้งเตือน",
+    "documents>ErrorTitle": "เกิดข้อผิดพลาด"
+  }
+}

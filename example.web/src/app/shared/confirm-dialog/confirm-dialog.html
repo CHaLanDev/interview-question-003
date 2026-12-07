@@ -1,0 +1,65 @@
+<nz-modal
+  [nzVisible]="visible()"
+  [nzTitle]="titleTpl"
+  [nzFooter]="footerTpl"
+  [nzMaskClosable]="false"
+  [nzClosable]="!busy()"
+  [nzWidth]="560"
+  nzClassName="app-confirm-dialog"
+  (nzOnCancel)="onCancel()">
+  <ng-container *nzModalContent>
+    @if (message()) {
+      <p class="confirm-message">{{ message() }}</p>
+    }
+    @if (hasPrompt()) {
+      <div class="confirm-prompt">
+        <label class="confirm-prompt-label" for="confirm-prompt-input">
+          {{ promptLabel() }}
+          @if (promptRequired()) {
+            <span class="required" aria-hidden="true">*</span>
+          }
+        </label>
+        <div class="confirm-prompt-field">
+          <textarea
+            id="confirm-prompt-input"
+            nz-input
+            rows="4"
+            [attr.maxlength]="promptMaxLength()"
+            [placeholder]="promptPlaceholder()"
+            [disabled]="busy()"
+            [ngModel]="promptValue()"
+            (ngModelChange)="promptValue.set($event)"></textarea>
+          <div class="confirm-prompt-count">{{ promptValue().length }} / {{ promptMaxLength() }}</div>
+        </div>
+      </div>
+    }
+  </ng-container>
+</nz-modal>
+
+<ng-template #titleTpl>
+  <span class="confirm-title">{{ title() }}</span>
+  @if (code()) {
+    <span class="confirm-code">{{ code() }}</span>
+  }
+</ng-template>
+
+<ng-template #footerTpl>
+  <button
+    nz-button
+    nzType="primary"
+    class="confirm-ok"
+    [nzLoading]="busy()"
+    [disabled]="isConfirmDisabled()"
+    (click)="onConfirm()">
+    {{ confirmText() }}
+  </button>
+  <button
+    nz-button
+    [nzType]="cancelDanger() ? 'primary' : 'default'"
+    [nzDanger]="cancelDanger()"
+    class="confirm-cancel"
+    [disabled]="busy()"
+    (click)="onCancel()">
+    {{ cancelText() }}
+  </button>
+</ng-template>

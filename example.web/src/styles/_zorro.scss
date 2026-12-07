@@ -1,0 +1,31 @@
+.ant-table,
+.ant-modal,
+.ant-notification,
+.ant-btn,
+.ant-input,
+.ant-tag {
+  font-family: var(--app-font-family);
+}
+
+.ant-table-thead > tr > th {
+  font-weight: 600;
+}
+
+.app-confirm-dialog {
+  .ant-modal-header {
+    background: var(--app-modal-header);
+    border-bottom: 0;
+  }
+
+  .ant-modal-title,
+  .ant-modal-close {
+    color: #fff;
+  }
+
+  .confirm-code {
+    margin-left: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+}

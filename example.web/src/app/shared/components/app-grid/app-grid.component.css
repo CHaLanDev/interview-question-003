@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+:host ::ng-deep .ant-table-thead > tr > th {
+  background: var(--app-table-header);
+  color: #fff;
+  text-align: center;
+}
+
+:host ::ng-deep .ant-table-thead > tr > th .ant-table-column-sorter {
+  color: rgb(255 255 255 / 70%);
+}
+
+:host ::ng-deep .ant-table-thead > tr > th.ant-table-column-has-sorters:hover {
+  background: color-mix(in srgb, var(--app-table-header) 85%, #000);
+}
+
+:host ::ng-deep .app-grid-check-cell {
+  text-align: center;
+}
+
+:host ::ng-deep td.app-grid-number,
+:host ::ng-deep th.app-grid-number {
+  text-align: right;
+}
+
+:host ::ng-deep .app-grid-row-selected > td {
+  background: #e6f4ff;
+}
+
+:host ::ng-deep .app-grid-row-locked .ant-checkbox-inner {
+  background: #bfbfbf;
+  border-color: #bfbfbf;
+}
+
+:host ::ng-deep .app-grid-clickable tbody tr {
+  cursor: pointer;
+}
+
+.app-grid-more {
+  min-width: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--app-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.app-grid-empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--app-muted);
+}
+
+.app-grid-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #e9ecef;
+  color: #495057;
+}
+
+.app-grid-badge.badge-success { background: #dcfce7; color: #166534; }
+.app-grid-badge.badge-info { background: #e0f2fe; color: #075985; }
+.app-grid-badge.badge-warning { background: #fef3c7; color: #92400e; }
+.app-grid-badge.badge-danger { background: #fee2e2; color: #991b1b; }

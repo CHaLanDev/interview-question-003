@@ -1,0 +1,63 @@
+name: example
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  api:
+    build:
+      context: ./example.api
+      target: dev
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=${DB_NAME};Username=${DB_USER};Password=${DB_PASSWORD}"
+      Cors__AllowedOrigins__0: "http://localhost:${WEB_PORT:-4200}"
+    ports:
+      - "${API_PORT:-5080}:8080"
+    volumes:
+      - ./example.api:/src
+      - api-bin:/src/src/Example.Api/bin
+      - api-obj:/src/src/Example.Api/obj
+      - tests-bin:/src/tests/Example.Api.Tests/bin
+      - tests-obj:/src/tests/Example.Api.Tests/obj
+      - nuget-cache:/root/.nuget/packages
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./example.web
+      target: dev
+    environment:
+      API_URL: http://api:8080
+    ports:
+      - "${WEB_PORT:-4200}:4200"
+    volumes:
+      - ./example.web:/app
+      - /app/node_modules
+      - /app/.angular
+    depends_on:
+      - api
+
+volumes:
+  pg-data:
+  api-bin:
+  api-obj:
+  tests-bin:
+  tests-obj:
+  nuget-cache:

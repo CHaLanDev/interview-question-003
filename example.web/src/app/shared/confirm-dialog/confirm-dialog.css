@@ -1,0 +1,28 @@
+.confirm-message {
+  margin: 0 0 1rem;
+  color: var(--app-text);
+}
+
+.confirm-prompt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 1rem;
+  align-items: start;
+}
+
+.confirm-prompt-label {
+  padding-top: 4px;
+  font-weight: 600;
+}
+
+.confirm-prompt-label .required {
+  color: var(--app-reject);
+  margin-left: 2px;
+}
+
+.confirm-prompt-count {
+  margin-top: 4px;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--app-muted);
+}
